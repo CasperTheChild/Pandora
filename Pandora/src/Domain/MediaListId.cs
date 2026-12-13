@@ -1,4 +1,4 @@
-﻿namespace Pandora.Domain;
+﻿namespace Pandora.src.Domain;
 
 public record MediaListId(Guid Value)
 {

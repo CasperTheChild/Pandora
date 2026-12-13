@@ -9,7 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Domain\" />
+    <Folder Include="Data\Media\Audio\" />
+    <Folder Include="Data\Settings\" />
+    <Folder Include="src\Presentation\" />
   </ItemGroup>
 
 </Project>

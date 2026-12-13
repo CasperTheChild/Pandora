@@ -1,6 +1,6 @@
 ﻿using System.IO;
 
-namespace Pandora.Domain;
+namespace Pandora.src.Domain;
 
 public class MediaItem
 {
