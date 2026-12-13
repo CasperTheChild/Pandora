@@ -12,7 +12,13 @@
             Content="Select File"
             Width="120"
             Height="40"
-            Click="SelectFile"
+            Click="SelectAudioFile"
+            />
+        <Button
+            Content="Select File"
+            Width="120"
+            Height="40"
+            Click="RunAudioFile"
             />
     </StackPanel>
 </Window>

@@ -1,17 +1,10 @@
 ﻿using Microsoft.Win32;
+using Pandora.src.Infrastructure;
 using Pandora.src.Infrastructure.Persistence;
 using Pandora.src.Infrastructure.Storage;
 using System.IO;
-using System.Text;
+using System.Media;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Pandora;
 
@@ -68,7 +61,10 @@ public partial class MainWindow
         // create the first base medialist
     }
 
-    public void SelectFile(object sender, RoutedEventArgs e)
+    private string runPath;
+    private MediaOrchestrator player = new();
+
+    public void SelectAudioFile(object sender, RoutedEventArgs e)
     {
         var dialogue = new OpenFileDialog();
 
@@ -76,12 +72,25 @@ public partial class MainWindow
         {
             string filepath = dialogue.FileName;
 
+            // filter
+            //var extension = System.IO.Path.GetExtension(filepath);
+
             // create a copy of the file in data
             string filename = dialogue.FileName.Split('\\')[^1];
             FileManager.CopyAudioFile(filepath, filename);
 
+            runPath = Path.Combine(AppDataPath.AudioDirPath, filename);
+
             // register it
             MessageBox.Show(filepath);
         }
+    }
+
+    public void RunAudioFile(object sender, RoutedEventArgs e)
+    {
+        player.AssignAudioPath(runPath);
+
+        //MessageBox.Show(runPath);
+        player.RunPlayer();
     }
 }

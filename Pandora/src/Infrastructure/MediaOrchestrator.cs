@@ -3,9 +3,11 @@ using System.Windows.Media;
 
 namespace Pandora.src.Infrastructure;
 
-public class SoundPlayer
+public class MediaOrchestrator
 {
     private MediaPlayer player = new();
+
+    public MediaOrchestrator() { }
 
     public void AssignAudioPath(string path)
     {
@@ -17,9 +19,6 @@ public class SoundPlayer
 
     public void RunPlayer()
     {
-        if (!player.HasAudio)
-            throw new Exception("Audio isn't loaded yet!");
-
         player.Play();
     }
 

@@ -12,7 +12,7 @@ public class MediaManager
     private readonly string originPath;
     private readonly string dataPath;
 
-    private readonly SoundPlayer _audioPlayer;
+    private readonly MediaOrchestrator _audioPlayer;
     private readonly JsonMediaListRepository _mediaListRepository;
     private readonly JsonMediaSettingRepository _mediaSettingRepository;
 
