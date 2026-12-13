@@ -2,21 +2,33 @@
 
 namespace Pandora.src.Infrastructure.Persistence;
 
-public class AppDataPath
+public static class AppDataPath
 {
-    public string Root { get; private set; }
-
-    public string DataPath =>
-        Path.Combine(Root, "Data");
-
-    public string TestPath =>
-        Path.Combine(Root, "Data", "testModel.json");
-
-    public AppDataPath()
-    {
-        Root = Path.Combine(
+    public static string Root { get; private set; }
+        = Path.Combine(
             Environment.GetFolderPath(
                 Environment.SpecialFolder.LocalApplicationData),
+            "Pandora",
             "Pandora");
-    }
+
+    public static string DataPath =>
+        Path.Combine(Root, "Data");
+
+    public static string MediaDirPath =>
+        Path.Combine(DataPath, "Media");
+
+    public static string AudioDirPath =>
+        Path.Combine(MediaDirPath, "Audio");
+
+    public static string SettingsDirPath =>
+        Path.Combine(DataPath, "Settings");
+
+
+
+    // files
+    public static string SettingsPath =>
+        Path.Combine(SettingsDirPath, "settings.json");
+
+    public static string MediaListPath =>
+        Path.Combine(DataPath, "medialists.json");
 }

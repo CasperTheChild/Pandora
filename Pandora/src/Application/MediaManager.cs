@@ -16,8 +16,6 @@ public class MediaManager
     private readonly JsonMediaListRepository _mediaListRepository;
     private readonly JsonMediaSettingRepository _mediaSettingRepository;
 
-    private readonly AppDataPath appDataPath = new();
-
     public MediaManager()
     {
         originPath = System.Reflection.Assembly.GetExecutingAssembly().Location
@@ -27,7 +25,6 @@ public class MediaManager
 
         _audioPlayer = new();
         _mediaListRepository = new(dataPath);
-        _mediaSettingRepository = new(dataPath);
     }
 
     public async Task<MediaList> GetMediaList()
