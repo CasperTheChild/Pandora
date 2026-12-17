@@ -29,6 +29,9 @@ public static class AppDataPath
     public static string SettingsPath =>
         Path.Combine(SettingsDirPath, "settings.json");
 
-    public static string MediaListPath =>
-        Path.Combine(DataPath, "medialists.json");
+    public static string MediaLibraryPath =>
+        Path.Combine(DataPath, "medialibrary.json");
+
+    public static string MediaItemsPath =>
+        Path.Combine(DataPath, "mediaitems.json");
 }

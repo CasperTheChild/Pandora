@@ -3,6 +3,9 @@
 public class MediaListNotFoundException
     : Exception
 {
+    public MediaListNotFoundException(Guid id)
+        : base($"MediaList {id} is not found!") { }
+
     public MediaListNotFoundException()
-        : base("MediaList is not found!") { }
+        : base($"MediaLists is not found!") { }
 }

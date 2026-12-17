@@ -9,14 +9,16 @@ namespace Pandora.src.Application;
 
 public class MediaManager
 {
+    private MediaLibrary? mediaLibrary;
+
     private readonly string originPath;
     private readonly string dataPath;
 
     private readonly MediaOrchestrator _audioPlayer;
-    private readonly JsonMediaListRepository _mediaListRepository;
-    private readonly JsonMediaSettingRepository _mediaSettingRepository;
+    private readonly JsonMediaLibraryRepository _mediaLibraryRepository;
+    //private readonly JsonMediaSettingRepository _mediaSettingRepository;
 
-    public MediaManager()
+    private MediaManager()
     {
         originPath = System.Reflection.Assembly.GetExecutingAssembly().Location
             ?? throw new ArgumentNullException(nameof(originPath));
@@ -24,26 +26,45 @@ public class MediaManager
         dataPath = $"{originPath}";
 
         _audioPlayer = new();
-        _mediaListRepository = new(dataPath);
+        _mediaLibraryRepository = new();
     }
 
-    public async Task<MediaList> GetMediaList()
+    public async static Task<MediaManager> CreateAsync()
     {
-        return await _mediaListRepository.GetMediaList();
+        var mediaManager = new MediaManager();
+
+        await mediaManager.InitializeAsync();
+
+        return mediaManager;
+    }
+
+    public async Task InitializeAsync()
+    {
+        mediaLibrary = await _mediaLibraryRepository.GetMediaListAsync();
+    }
+
+    public MediaLibrary? GetMediaLibrary()
+    {
+        return mediaLibrary;
     }
 
     public async Task AddMediaItem(MediaItem item)
     {
-        await _mediaListRepository.AddMediaItem(item);
+        if (mediaLibrary is null)
+            return;
+
+        mediaLibrary.AddMediaItem(item);
+
+        await _mediaLibraryRepository.UpdateMediaListAsync(mediaLibrary);
     }
 
     public async Task RemoveMediaItem(MediaItem item)
     {
-        await _mediaListRepository.RemoveMediaItem(item.Id.Value);
-    }
+        if (mediaLibrary is null)
+            return;
 
-    public async Task UpdateMediaItem(MediaList list)
-    {
-        await _mediaListRepository.UpdateMediaList(list);
+        mediaLibrary.RemoveMediaItem(item.Id.Value);
+
+        await _mediaLibraryRepository.UpdateMediaListAsync(mediaLibrary);
     }
 }

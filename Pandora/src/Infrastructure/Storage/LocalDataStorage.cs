@@ -4,18 +4,21 @@ using System.Text.Json.Serialization;
 
 namespace Pandora.src.Infrastructure.Storage;
 
-public static class LocalDataStorage
+public class LocalDataStorage
 {
-    public static async Task SaveAsync<T>(string path, T data)
+    public async Task SaveAsync<T>(string path, T data)
     {
         try
         {
-            using (StreamWriter sw = new StreamWriter(path))
+            using (var stream = File.OpenWrite(path))
             {
-                string json = JsonSerializer
-                    .Serialize(data);
+                using (var writer = new StreamWriter(stream))
+                {
+                    string json = JsonSerializer
+                        .Serialize(data);
 
-                await sw.WriteLineAsync(json);
+                    await writer.WriteAsync(json);
+                }
             }
         }
         catch (Exception ex)
@@ -26,14 +29,12 @@ public static class LocalDataStorage
         return;
     }
 
-    public static async Task<T?>? LoadAsync<T>(string path)
+    public async Task<T?> LoadAsync<T>(string path)
     {
-        try {
-            using (StreamReader sr = new StreamReader(path))
+        try
+        {
+            using (var stream = File.OpenRead(path))
             {
-                string json = sr.ReadToEnd();
-
-                FileStream stream = File.OpenRead(json);
                 T? item = await JsonSerializer
                     .DeserializeAsync<T>(stream);
 

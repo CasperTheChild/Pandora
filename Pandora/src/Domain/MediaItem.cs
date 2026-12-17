@@ -67,10 +67,10 @@ public class MediaItem
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentNullException(nameof(name));
 
-        if (name.Length < 5 || name.Length > 100)
+        if (name.Length < 1 || name.Length > 100)
             throw new ArgumentOutOfRangeException(
                 nameof(name),
-                "Name length should be between 5 and 100");
+                "Name length should be between 1 and 100");
     }
 
     private void ValidatePath(string path)

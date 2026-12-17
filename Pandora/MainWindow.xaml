@@ -5,20 +5,29 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Pandora"
         mc:Ignorable="d"
-        Title="Names" Height="180" Width="260">
-    
-    <StackPanel>
-        <Button
-            Content="Select File"
-            Width="120"
-            Height="40"
-            Click="SelectAudioFile"
+        Title="Names" Height="180" Width="260"
+        Loaded="MainWindow_Loaded">
+
+    <Grid>
+        <StackPanel>
+            <TextBox
+                Name="txtName"
+                Width="120"
+                Height="40"
+                
+                />
+            <Button
+                Content="Select File"
+                Width="120"
+                Height="40"
+                Click="SelectAudioFile"
             />
-        <Button
-            Content="Select File"
-            Width="120"
-            Height="40"
-            Click="RunAudioFile"
+            <Button
+                Content="Done"
+                Width="120"
+                Height="40"
+                Click="FinishInputtingFile"
             />
-    </StackPanel>
+        </StackPanel>
+    </Grid>
 </Window>
